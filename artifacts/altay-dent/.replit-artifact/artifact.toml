@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Altay Dent — стоматология"
+description = "Сайт стоматологии Altay Dent в Астане: услуги для всей семьи, команда врачей, отзывы и запись на приём."
+version = "1.0.0"
+id = "artifacts/altay-dent"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25409
+
+[services.development]
+run = "pnpm --filter @workspace/altay-dent run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/altay-dent", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/altay-dent/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25409"
+BASE_PATH = "/"
