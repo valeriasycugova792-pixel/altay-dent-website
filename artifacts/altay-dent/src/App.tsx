@@ -3,8 +3,10 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowDown, ArrowRight, Check, ChevronDown, Heart, MapPin, Menu, Phone, ShieldCheck, Sparkles, X } from 'lucide-react';
 
 const phoneNumbers = ['+7 702 907-40-06', '+7 775 588-88-15', '+7 778 007-10-30', '+7 776 185-00-77'];
+const doctorPhotos = ['/images/doctor-1.webp', '/images/doctor-2.webp', '/images/doctor-3.webp'];
 const phoneHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`;
 const address = 'г. Астана, ул. Александра Бараева, 14';
+const addressText = <>г.&nbsp;Астана, ул.&nbsp;Александра Бараева, 14</>;
 const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 const navItems = [
   ['#approach', 'О клинике'],
@@ -82,10 +84,10 @@ function App() {
     const phone = String(data.get('phone') || '').trim();
     const service = String(data.get('service') || '').trim();
     if (name.length < 2 || !/^[+()\d\s-]{7,}$/.test(phone) || !service) {
-      setFormError('Проверьте имя, телефон и выбранную услугу.');
+      setFormError('Проверьте имя, телефон и\u00a0выбранную услугу');
       return;
     }
-    const message = `Здравствуйте! Меня зовут ${name}. Хочу записаться на услугу: ${service}. Мой телефон: ${phone}.`;
+    const message = `Здравствуйте! Меня зовут ${name}\nХочу записаться на услугу: ${service}\nМой телефон: ${phone}`;
     setSmsHref(`sms:+77029074006?body=${encodeURIComponent(message)}`);
     setFormError('');
   };
@@ -120,13 +122,13 @@ function App() {
         <section className="hero section-wrap" id="approach">
           <div className="hero-copy" data-reveal>
             <span className="eyebrow"><span className="eyebrow-dot" /> Altay Dent · Астана</span>
-            <h1>Здоровая улыбка начинается с <em>понятного плана лечения</em></h1>
-            <p className="hero-intro">Стоматологическая помощь для взрослых и детей — спокойно, внимательно и с заботой о каждом.</p>
+            <h1>Здоровая улыбка начинается с&nbsp;<em>понятного плана лечения</em></h1>
+            <p className="hero-intro">Стоматологическая помощь для&nbsp;взрослых&nbsp;и&nbsp;детей — спокойно, внимательно и&nbsp;с&nbsp;заботой о&nbsp;каждом</p>
             <div className="hero-actions">
-              <button className="button" onClick={openBooking}>Записаться на приём <ArrowRight size={17} /></button>
-              <a className="text-link" href="#family">Узнать о лечении <ArrowDown size={15} /></a>
+              <button className="button" onClick={openBooking}><span>Записаться на приём</span><ArrowRight size={18} /></button>
+              <a className="text-link" href="#family">Узнать о&nbsp;лечении <ArrowDown size={15} /></a>
             </div>
-            <div className="hero-address"><MapPin size={16} /><a href={mapHref} target="_blank" rel="noreferrer">{address}</a></div>
+            <div className="hero-address"><MapPin size={16} /><a href={mapHref} target="_blank" rel="noreferrer">{addressText}</a></div>
           </div>
           <div className="hero-art" aria-label="Зуб в орбитальных линиях — символ внимательного подхода" data-reveal>
             <div className="art-orbit orbit-a" /><div className="art-orbit orbit-b" />
@@ -135,70 +137,69 @@ function App() {
             <div className="art-note"><span className="note-icon"><ShieldCheck size={18} /></span><span><b>Понятный план</b><small>без лишних вопросов</small></span></div>
             <span className="art-index">01 / 06</span>
           </div>
-          <div className="hero-bottom"><span>Семейная стоматология в Астане</span><span className="scroll-note">Листайте вниз <ArrowDown size={14} /></span></div>
+          <div className="hero-bottom"><span>Семейная стоматология в&nbsp;Астане</span><span className="scroll-note">Листайте вниз <ArrowDown size={14} /></span></div>
         </section>
 
         <section className="anxiety-section" id="plan">
           <div className="section-wrap anxiety-inner">
             <div className="section-intro" data-reveal>
-              <span className="eyebrow">Всё начинается с диалога</span>
-              <h2>Не откладывайте здоровье зубов из-за страха и неопределенности</h2>
-              <p>Обсудим ваши вопросы и расскажем о возможных следующих шагах.</p>
+              <span className="eyebrow">Всё начинается с&nbsp;диалога</span>
+              <h2>Не откладывайте здоровье зубов&nbsp;из-за&nbsp;страха и&nbsp;неопределенности</h2>
+              <p>Обсудим ваши вопросы и&nbsp;расскажем<br />о&nbsp;возможных следующих шагах</p>
             </div>
             <div className="care-illustration" data-reveal>
-              <div className="care-sun" /><div className="care-chair"><span className="chair-back" /><span className="chair-seat" /><span className="chair-base" /></div>
-              <div className="care-spark spark-one" /><div className="care-spark spark-two" />
+              <img className="care-clinic-photo" src="/images/clinic-interior.webp" alt="Современный стоматологический кабинет Altay Dent" loading="lazy" decoding="async" />
               <span className="care-figcaption">КОМФОРТНОЕ ПРОСТРАНСТВО<br />ДЛЯ ВАШЕГО ВИЗИТА</span>
             </div>
             <div className="steps-grid" data-reveal>
-              <article className="step-card"><span className="step-number">01</span><h3>Задайте вопрос</h3><p>Расскажите, что вас беспокоит и чего вы ожидаете от визита.</p><span className="step-line" /></article>
-              <article className="step-card"><span className="step-number">02</span><h3>Обсудим варианты</h3><p>Врач объяснит возможные решения понятным языком.</p><span className="step-line" /></article>
-              <article className="step-card"><span className="step-number">03</span><h3>Выберите следующий шаг</h3><p>Решение о дальнейшем лечении остаётся за вами.</p><span className="step-line" /></article>
+              <article className="step-card"><span className="step-number">01</span><h3>Задайте вопрос</h3><p>Расскажите, что вас беспокоит и&nbsp;чего вы ожидаете от&nbsp;визита</p><span className="step-line" /></article>
+              <article className="step-card"><span className="step-number">02</span><h3>Обсудим варианты</h3><p>Врач объяснит возможные решения понятным языком</p><span className="step-line" /></article>
+              <article className="step-card"><span className="step-number">03</span><h3>Выберите следующий шаг</h3><p>Решение о&nbsp;дальнейшем лечении остаётся за&nbsp;вами</p><span className="step-line" /></article>
             </div>
-            <div className="center-action"><button className="button" onClick={openBooking}>Записаться на приём <ArrowRight size={17} /></button></div>
+            <div className="center-action"><button className="button" onClick={openBooking}><span>Записаться на приём</span><ArrowRight size={18} /></button></div>
           </div>
         </section>
 
         <section className="family-section section-wrap" id="family">
           <div className="family-heading" data-reveal>
-            <div><span className="eyebrow">Внимание каждому поколению</span><h2>Стоматологическая помощь для всей семьи</h2></div>
+            <div><span className="eyebrow">Внимание каждому поколению</span><h2>Стоматологическая помощь для&nbsp;всей семьи</h2></div>
             <a href="#contacts" className="round-arrow" aria-label="Перейти к контактам"><ArrowRight /></a>
           </div>
           <div className="family-grid">
-            <article className="family-feature" data-reveal>
+              <article className="family-feature" data-reveal>
               <div className="feature-art"><ToothMark className="family-tooth" /><span className="feature-ring" /></div>
-              <span className="card-kicker">ЗАБОТА И ВНИМАНИЕ</span>
+              <span className="card-kicker">ЗАБОТА И&nbsp;ВНИМАНИЕ</span>
               <h3>Лечение зубов</h3>
-              <p>Обсуждение состояния зубов и подходящего плана лечения.</p>
-              <button className="arrow-link" onClick={openBooking}>Обсудить визит <ArrowRight size={16} /></button>
+              <p>Обсуждение состояния зубов&nbsp;и&nbsp;подходящего плана лечения</p>
+              <button className="button button-light button-small arrow-link" onClick={openBooking}><span>Обсудить визит</span><ArrowRight size={18} /></button>
             </article>
             <div className="family-side">
               <article className="family-mini" data-reveal>
-                <div className="mini-icon mini-kids"><Heart size={25} /></div>
-                <div><span className="card-kicker">ДЕТЯМ</span><h3>Детская стоматология</h3><p>Внимательный приём для маленьких пациентов.</p></div>
+                <div className="mini-icon mini-kids"><Heart size={20} /></div>
+                <div className="family-mini-copy"><span className="card-kicker">ДЕТЯМ</span><h3>Детская стоматология</h3><p>Внимательный приём для&nbsp;маленьких пациентов</p></div>
                 <button className="mini-arrow" onClick={openBooking} aria-label="Записаться на детский приём"><ArrowRight size={17} /></button>
               </article>
               <article className="family-mini" data-reveal>
-                <div className="mini-icon mini-care"><Sparkles size={24} /></div>
-                <div><span className="card-kicker">ПРОФИЛАКТИКА</span><h3>Здоровье и уход</h3><p>Консультация по уходу за зубами и полостью рта.</p></div>
+                <div className="mini-icon mini-care"><Sparkles size={20} /></div>
+                <div className="family-mini-copy"><span className="card-kicker">ПРОФИЛАКТИКА</span><h3>Здоровье и&nbsp;уход</h3><p>Консультация по&nbsp;уходу за&nbsp;зубами и&nbsp;полостью рта</p></div>
                 <button className="mini-arrow" onClick={openBooking} aria-label="Записаться на консультацию"><ArrowRight size={17} /></button>
               </article>
             </div>
           </div>
           <div className="service-ribbon" data-reveal>
-            <div><ShieldCheck /><span><b>Внимательный приём</b><small>Без спешки и давления</small></span></div>
-            <div><Heart /><span><b>Забота о семье</b><small>Взрослым и детям</small></span></div>
-            <div><Sparkles /><span><b>Ясные объяснения</b><small>О каждом следующем шаге</small></span></div>
+            <div><ShieldCheck /><span><b>Внимательный приём</b><small>Без&nbsp;спешки и&nbsp;давления</small></span></div>
+            <div><Heart /><span><b>Забота о&nbsp;семье</b><small>Взрослым и&nbsp;детям</small></span></div>
+            <div><Sparkles /><span><b>Ясные объяснения</b><small>О&nbsp;каждом следующем шаге</small></span></div>
           </div>
         </section>
 
         <section className="comfort-section" id="comfort">
           <div className="comfort-inner section-wrap">
             <div className="comfort-copy" data-reveal>
-              <span className="eyebrow eyebrow-light">Спокойствие на каждом этапе</span>
-              <h2>Понятная стоматология с заботой о вашем комфорте</h2>
-              <p>Мы внимательно относимся к вашим вопросам и помогаем разобраться в плане лечения.</p>
-              <button className="button button-light" onClick={openBooking}>Обсудить визит <ArrowRight size={17} /></button>
+              <span className="eyebrow eyebrow-light">Спокойствие на&nbsp;каждом этапе</span>
+              <h2>Понятная стоматология с&nbsp;заботой о&nbsp;вашем комфорте</h2>
+              <p>Мы внимательно относимся к&nbsp;вашим вопросам и&nbsp;помогаем разобраться в&nbsp;плане лечения</p>
+              <button className="button button-light" onClick={openBooking}><span>Обсудить визит</span><ArrowRight size={18} /></button>
               <div className="comfort-points">
                 <div><span>01</span><b>Объясняем</b></div><div><span>02</span><b>Слушаем</b></div><div><span>03</span><b>Поддерживаем</b></div>
               </div>
@@ -209,14 +210,14 @@ function App() {
 
         <section className="team-section section-wrap" id="team">
           <div className="team-heading" data-reveal>
-            <span className="eyebrow">Встреча начинается с доверия</span>
+            <span className="eyebrow">Встреча начинается с&nbsp;доверия</span>
             <h2>Команда, которой доверяют тысячи пациентов</h2>
-            <p>Знакомство с врачом — важная часть спокойного визита.</p>
+            <p>Знакомство с&nbsp;врачом — важная часть спокойного визита</p>
           </div>
           <div className="team-cards" data-reveal>
-            {[0, 1, 2].map((item) => <article className="team-card" key={item}>
-              <div className={`team-portrait portrait-${item + 1}`} aria-label="Абстрактная иллюстрация врача"><div className="portrait-circle" /><div className="portrait-person"><span /></div><span className="portrait-mark">AD</span></div>
-              <div className="team-card-copy"><span className="card-kicker">СТОМАТОЛОГИЯ · ALTAY DENT</span><h3>Внимание к вашему комфорту</h3><button className="team-link" onClick={openBooking}>Записаться на приём <ArrowRight size={15} /></button></div>
+            {doctorPhotos.map((photo, item) => <article className="team-card" key={photo}>
+              <div className={`team-portrait portrait-${item + 1}`}><img src={photo} alt="Портрет врача-стоматолога" loading="lazy" decoding="async" /></div>
+              <div className="team-card-copy"><span className="card-kicker">СТОМАТОЛОГИЯ · ALTAY DENT</span><h3>Внимание<br />к&nbsp;вашему комфорту</h3><button className="button button-small team-link" onClick={openBooking}><span>Записаться на приём</span><ArrowRight size={17} /></button></div>
             </article>)}
           </div>
           <div className="team-foot"><span>Altay Dent · Астана</span><a href="#contacts">Контакты клиники <ArrowRight size={15} /></a></div>
@@ -224,19 +225,20 @@ function App() {
 
         <section className="smile-section" id="smile">
           <div className="section-wrap smile-inner">
-            <div className="smile-heading" data-reveal><span className="eyebrow">Altay Dent</span><h2>Ваша лучшая улыбка — наша работа</h2><p>Каждый визит начинается с внимания к вам.</p></div>
-            <div className="smile-cards" data-reveal>
-              {[1, 2, 3].map((i) => <article className="smile-card" key={i}><span className="quote-mark">“</span><div className={`smile-abstract abstract-${i}`}><span /><span /><span /></div><div className="smile-card-bottom"><span className="smile-dot" /><span>Altay Dent</span><button aria-label="Записаться на приём" onClick={openBooking}><ArrowRight size={16} /></button></div></article>)}
-            </div>
+            <div className="smile-heading" data-reveal><span className="eyebrow">Altay Dent</span><h2>Ваша лучшая улыбка — наша работа</h2></div>
+            <article className="smile-feature" data-reveal>
+              <img className="smile-feature-photo" src="/images/dentist-at-work.webp" alt="Врач-стоматолог заботливо работает с пациентом" loading="lazy" decoding="async" />
+              <div className="smile-feature-copy"><p>Каждый визит начинается с&nbsp;внимания к&nbsp;вам</p><button className="button" onClick={openBooking}><span>Записаться на приём</span><ArrowRight size={18} /></button></div>
+            </article>
           </div>
         </section>
       </main>
 
       <footer className="site-footer" id="contacts">
         <div className="section-wrap footer-main">
-          <div className="footer-brand"><a href="#top" className="brand"><span className="brand-symbol"><span /></span><span className="brand-name">altay<span>dent</span><small>СТОМАТОЛОГИЯ ДЛЯ СЕМЬИ</small></span></a><p>Стоматология для всей семьи<br />в Астане.</p></div>
+          <div className="footer-brand"><a href="#top" className="brand"><span className="brand-symbol"><span /></span><span className="brand-name">altay<span>dent</span><small>СТОМАТОЛОГИЯ ДЛЯ СЕМЬИ</small></span></a><p>Стоматология для&nbsp;всей семьи<br />в&nbsp;Астане</p></div>
           <div className="footer-col"><span className="footer-label">НАВИГАЦИЯ</span>{navItems.slice(0, 4).map(([href, label]) => <a href={href} key={href}>{label}</a>)}</div>
-          <div className="footer-col"><span className="footer-label">АДРЕС</span><a className="footer-address" href={mapHref} target="_blank" rel="noreferrer"><MapPin size={16} />{address}</a><button className="footer-book" onClick={openBooking}>Записаться на приём <ArrowRight size={16} /></button></div>
+          <div className="footer-col"><span className="footer-label">АДРЕС</span><a className="footer-address" href={mapHref} target="_blank" rel="noreferrer"><MapPin size={16} />{addressText}</a><button className="footer-book" onClick={openBooking}><span>Записаться<br />на&nbsp;приём</span><ArrowRight size={18} /></button></div>
           <div className="footer-col footer-phones"><span className="footer-label">ТЕЛЕФОНЫ</span>{phoneNumbers.map((phone) => <a key={phone} href={phoneHref(phone)}><Phone size={14} />{phone}</a>)}</div>
         </div>
         <div className="footer-bottom section-wrap"><span>Altay Dent · Астана</span><a href={mapHref} target="_blank" rel="noreferrer">Найти на карте <ArrowRight size={14} /></a><a href="#top">Наверх <ChevronDown className="up-chevron" size={15} /></a></div>
@@ -246,18 +248,18 @@ function App() {
         <section className="booking-dialog" role="dialog" aria-modal="true" aria-labelledby="booking-title">
           <button className="dialog-close" onClick={() => setDialogOpen(false)} aria-label="Закрыть окно"><X /></button>
           {!smsHref ? <>
-            <span className="eyebrow">Altay Dent · Астана</span><h2 id="booking-title">Обсудим ваш визит</h2><p className="dialog-intro">Оставьте данные — подготовим сообщение для клиники.</p>
+            <span className="eyebrow">Altay Dent · Астана</span><h2 id="booking-title">Обсудим ваш визит</h2><p className="dialog-intro">Оставьте данные — подготовим сообщение для клиники</p>
             <form onSubmit={submitBooking} noValidate>
               <label htmlFor="booking-name">Ваше имя</label><input id="booking-name" name="name" autoComplete="name" placeholder="Например, Айгуль" required minLength={2} />
               <label htmlFor="booking-phone">Номер телефона</label><input id="booking-phone" name="phone" type="tel" autoComplete="tel" placeholder="+7 (___) ___-__-__" required />
               <label htmlFor="booking-service">Предпочтительная услуга</label><select id="booking-service" name="service" defaultValue="" required><option value="" disabled>Выберите услугу</option><option>Консультация</option><option>Лечение зубов</option><option>Детская стоматология</option><option>Профилактика и уход</option><option>Другое</option></select>
               {formError && <p className="form-error" role="alert">{formError}</p>}
-              <button className="button dialog-submit" type="submit">Продолжить к SMS <ArrowRight size={16} /></button>
+              <button className="button dialog-submit" type="submit"><span>Продолжить к&nbsp;SMS</span><ArrowRight size={18} /></button>
             </form>
-            <p className="form-privacy">Нажимая «Продолжить», вы откроете приложение сообщений. Данные не отправляются автоматически.</p>
+            <p className="form-privacy">Нажимая «Продолжить», вы откроете приложение сообщений<br />Данные не отправляются автоматически</p>
           </> : <>
             <span className="success-mark"><Check /></span><h2 id="booking-title">Сообщение подготовлено</h2>
-            <p className="dialog-intro">Ваше приложение сообщений откроется с текстом для Altay Dent. Чтобы отправить запрос, нажмите <b>«Отправить»</b> в приложении.</p>
+            <p className="dialog-intro">Ваше приложение сообщений откроется с&nbsp;текстом для&nbsp;Altay Dent. Чтобы отправить запрос, нажмите <b>«Отправить»</b> в&nbsp;приложении</p>
             <a className="button dialog-submit sms-button" href={smsHref}>Открыть сообщения <ArrowRight size={16} /></a>
             <div className="sms-fallback"><span>Если приложение сообщений не открылось</span><a href={phoneHref(phoneNumbers[0])}><Phone size={15} />Позвонить {phoneNumbers[0]}</a></div>
             <button className="dialog-done" onClick={() => setDialogOpen(false)}>Закрыть</button>
