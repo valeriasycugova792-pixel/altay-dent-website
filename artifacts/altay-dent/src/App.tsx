@@ -1,3 +1,4 @@
+import './altay-dent.css';
 import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowDown, ArrowRight, Check, ChevronDown, Heart, MapPin, Menu, Phone, ShieldCheck, Sparkles, X } from 'lucide-react';
 
@@ -18,16 +19,16 @@ function ToothMark({ className = '' }: { className?: string }) {
     <svg className={className} viewBox="0 0 280 300" role="img" aria-label="Иллюстрация зуба с мягким голубым свечением">
       <defs>
         <linearGradient id="toothFill" x1="40" y1="30" x2="220" y2="270" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#fff" /><stop offset=".55" stopColor="#e8f5ff" /><stop offset="1" stopColor="#9bcdf4" />
+          <stop stopColor="#FFFFFF" /><stop offset=".55" stopColor="#E5F2FA" /><stop offset="1" stopColor="#75B9E3" />
         </linearGradient>
-        <radialGradient id="toothAura"><stop stopColor="#73c9f7" stopOpacity=".5" /><stop offset="1" stopColor="#73c9f7" stopOpacity="0" /></radialGradient>
+        <radialGradient id="toothAura"><stop stopColor="#75B9E3" stopOpacity=".5" /><stop offset="1" stopColor="#75B9E3" stopOpacity="0" /></radialGradient>
       </defs>
       <ellipse cx="144" cy="157" rx="132" ry="128" fill="url(#toothAura)" />
-      <path d="M78 57c-24 4-39 26-39 54 0 30 14 43 22 68 8 27 10 80 30 84 22 4 25-70 48-71 24-1 27 75 48 71 19-4 24-58 32-86 7-25 23-44 19-74-4-31-25-51-52-48-19 2-30 13-49 13-21 0-37-15-59-11Z" fill="url(#toothFill)" stroke="#c0e4ff" strokeWidth="3" />
+      <path d="M78 57c-24 4-39 26-39 54 0 30 14 43 22 68 8 27 10 80 30 84 22 4 25-70 48-71 24-1 27 75 48 71 19-4 24-58 32-86 7-25 23-44 19-74-4-31-25-51-52-48-19 2-30 13-49 13-21 0-37-15-59-11Z" fill="url(#toothFill)" stroke="#75B9E3" strokeWidth="3" />
       <path d="M77 77c15-15 41-10 56-3" fill="none" stroke="#fff" strokeLinecap="round" strokeWidth="8" opacity=".8" />
-      <ellipse cx="142" cy="144" rx="110" ry="33" fill="none" stroke="#70c7f1" strokeWidth="2" opacity=".45" transform="rotate(-19 142 144)" />
-      <ellipse cx="142" cy="144" rx="110" ry="33" fill="none" stroke="#fff" strokeWidth="2" opacity=".7" transform="rotate(18 142 144)" />
-      <circle cx="228" cy="86" r="5" fill="#fff" /><circle cx="48" cy="191" r="3" fill="#67c6f2" />
+      <ellipse cx="142" cy="144" rx="110" ry="33" fill="none" stroke="#3998D0" strokeWidth="2" opacity=".45" transform="rotate(-19 142 144)" />
+      <ellipse cx="142" cy="144" rx="110" ry="33" fill="none" stroke="#FFFFFF" strokeWidth="2" opacity=".7" transform="rotate(18 142 144)" />
+      <circle cx="228" cy="86" r="5" fill="#FFFFFF" /><circle cx="48" cy="191" r="3" fill="#75B9E3" />
     </svg>
   );
 }
