@@ -24,6 +24,7 @@ body { margin: 0; color: #253746; background: #FFFFFF; font-family: 'Manrope', s
 .site-shell button, .site-shell a { -webkit-tap-highlight-color: transparent; }
 .site-shell button { cursor: pointer; }
 .site-shell a { color: inherit; text-decoration: none; }
+.site-shell .no-break { white-space: nowrap; }
 .site-shell ::selection { background: var(--sky); color: var(--ink); }
 .section-wrap { width: min(1280px, calc(100% - 80px)); margin: 0 auto; }
 .site-header {
@@ -348,7 +349,7 @@ body { margin: 0; color: #253746; background: #FFFFFF; font-family: 'Manrope', s
   .anxiety-inner { grid-template-columns: 1fr; }
   .section-intro { padding-bottom: 0; }
   .section-intro h2, .family-heading h2, .comfort-copy h2, .team-heading h2, .smile-heading h2 { font-size: clamp(36px,7vw,40px); letter-spacing: -1.2px; }
-  .section-intro h2 { max-width: 600px; }
+  .section-intro h2 { max-width: 600px; font-size: clamp(32px,8.6vw,36px); letter-spacing: -1.15px; }
   .section-intro p, .team-heading p, .smile-heading p { font-size: 16px; }
   .care-illustration { min-height: 240px; margin-top: 18px; border-radius: 20px; }
   .care-figcaption { left: 14px; bottom: 12px; font-size: 10px; }
@@ -415,6 +416,7 @@ body { margin: 0; color: #253746; background: #FFFFFF; font-family: 'Manrope', s
   .section-wrap { width: calc(100% - 32px); }
   .header-inner { width: calc(100% - 28px); }
   .hero h1 { font-size: 48px; }
+  .section-intro h2 { font-size: clamp(28px,8.2vw,32px); letter-spacing: -1px; }
   .hero-actions { align-items: flex-start; flex-direction: column; gap: 15px; }
   .hero-art { height: 280px; }
   .family-mini { grid-template-columns: 42px minmax(0,1fr) 28px; gap: 10px; padding: 14px; }

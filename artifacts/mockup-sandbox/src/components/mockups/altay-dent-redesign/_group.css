@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
 :root { --ink: #18304a; --blue: #176ca6; --blue-deep: #0c2b4b; --pale: #eef7fb; --mist: #e1f1f9; --line: #d8e8f0; --muted-ink: #607488; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
