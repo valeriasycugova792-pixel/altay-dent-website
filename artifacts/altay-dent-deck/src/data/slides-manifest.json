@@ -1,0 +1,42 @@
+[
+  {
+    "id": "9f71e984-2968-4de8-a701-fd846ea0c917",
+    "position": 1,
+    "filepath": "src/pages/slides/AltayDent.tsx",
+    "title": "Altay Dent",
+    "description": "Сайт семейной стоматологии в Астане",
+    "speakerNotes": ""
+  },
+  {
+    "id": "2bc16bb0-8b97-4be8-a08a-1ad552728ef3",
+    "position": 2,
+    "filepath": "src/pages/slides/PlanTreatment.tsx",
+    "title": "Здоровая улыбка начинается с понятного плана лечения",
+    "description": "Понятный план лечения для взрослых и детей",
+    "speakerNotes": ""
+  },
+  {
+    "id": "6f60743e-f9bb-4294-8ce9-93e7796d8ff1",
+    "position": 3,
+    "filepath": "src/pages/slides/FamilyCare.tsx",
+    "title": "Стоматологическая помощь для всей семьи",
+    "description": "Лечение, детская стоматология, профилактика и уход",
+    "speakerNotes": ""
+  },
+  {
+    "id": "0a41c8ae-7b6b-42bc-b0b1-e12dc8e9fc3a",
+    "position": 4,
+    "filepath": "src/pages/slides/ComfortCare.tsx",
+    "title": "Понятная стоматология с заботой о вашем комфорте",
+    "description": "Внимание врача, пациента и команды клиники",
+    "speakerNotes": ""
+  },
+  {
+    "id": "571ce239-8e47-4e0a-9ac3-0f647ab62926",
+    "position": 5,
+    "filepath": "src/pages/slides/ConvenientSite.tsx",
+    "title": "Сайт, которым удобно пользоваться",
+    "description": "Адаптивность, навигация и способы связи",
+    "speakerNotes": ""
+  }
+]

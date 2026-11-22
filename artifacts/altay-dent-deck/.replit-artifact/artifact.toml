@@ -1,0 +1,28 @@
+kind = "slides"
+previewPath = "/altay-dent-deck/"
+title = "Altay Dent — презентация"
+description = "Краткая презентация о сайте семейной стоматологии Altay Dent в Астане: фирменный стиль, услуги, пациентский опыт и адаптивные функции сайта."
+version = "1.0.0"
+id = "artifacts/altay-dent-deck"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/altay-dent-deck/" ]
+localPort = 21675
+
+[services.development]
+run = "pnpm --filter @workspace/altay-dent-deck run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/altay-dent-deck", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/altay-dent-deck/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21675"
+BASE_PATH = "/altay-dent-deck/"

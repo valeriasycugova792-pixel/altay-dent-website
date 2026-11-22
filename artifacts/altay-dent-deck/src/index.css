@@ -1,0 +1,208 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-primary: var(--slide-primary);
+  --color-accent: var(--slide-accent);
+  --color-bg: var(--slide-bg);
+  --color-text: var(--slide-text);
+  --color-muted: var(--slide-muted);
+  --font-display: var(--font-display-family);
+  --font-body: var(--font-body-family);
+}
+
+:root {
+  --slide-primary: #2386C1;
+  --slide-accent: #75B9E3;
+  --slide-bg: #FFFFFF;
+  --slide-soft: #E5F2FA;
+  --slide-text: #253746;
+  --slide-muted: #607687;
+  --font-display-family: 'Montserrat', sans-serif;
+  --font-body-family: 'Manrope', sans-serif;
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--slide-bg);
+  color: var(--slide-text);
+  font-family: var(--font-body-family);
+}
+
+.slide {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.slide-viewer {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.deck-slide {
+  box-sizing: border-box;
+  background: var(--slide-bg);
+  color: var(--slide-text);
+  font-family: var(--font-body-family);
+  -webkit-font-smoothing: antialiased;
+}
+
+.deck-slide *,
+.deck-slide *::before,
+.deck-slide *::after {
+  box-sizing: border-box;
+}
+
+.deck-display {
+  font-family: var(--font-display-family);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+
+.deck-body {
+  font-size: 2.05vw;
+  font-weight: 500;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.deck-muted {
+  color: var(--slide-muted);
+}
+
+.deck-blue {
+  color: var(--slide-primary);
+}
+
+.deck-rule {
+  height: 1px;
+  background: rgba(35, 134, 193, 0.22);
+}
+
+.cover-wash {
+  background:
+    radial-gradient(ellipse at 84% 38%, rgba(229, 242, 250, 0.72) 0%, rgba(229, 242, 250, 0) 36%),
+    linear-gradient(128deg, #FFFFFF 0%, #FFFFFF 61%, #F5FAFD 100%);
+}
+
+.cover-brand {
+  color: #253746;
+  font-size: 2.15vw;
+  font-weight: 700;
+  letter-spacing: -0.065em;
+}
+
+.cover-screen {
+  box-shadow: 0 2.6vw 6vw rgba(37, 55, 70, 0.09), 0 0.45vw 1.5vw rgba(35, 134, 193, 0.08);
+}
+
+.cover-screen-top {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.tooth-stage::before,
+.tooth-stage::after {
+  position: absolute;
+  content: "";
+  border: 1px solid rgba(57, 152, 208, 0.24);
+  border-radius: 50%;
+  width: 95%;
+  height: 39%;
+  transform: rotate(-27deg);
+}
+
+.tooth-stage::after {
+  width: 78%;
+  height: 62%;
+  transform: rotate(34deg);
+  border-color: rgba(35, 134, 193, 0.16);
+}
+
+.tooth-halo {
+  background: radial-gradient(circle, rgba(117, 185, 227, 0.42), rgba(229, 242, 250, 0.48) 46%, rgba(255, 255, 255, 0) 72%);
+}
+
+.plan-backdrop {
+  background: linear-gradient(90deg, rgba(229, 242, 250, 0) 0%, rgba(229, 242, 250, 0.7) 52%, #E5F2FA 100%);
+}
+
+.plan-art::before {
+  position: absolute;
+  content: "";
+  width: 29vw;
+  height: 29vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(117, 185, 227, 0.25), rgba(229, 242, 250, 0.46) 48%, rgba(229, 242, 250, 0) 74%);
+}
+
+.plan-orbit {
+  border: 1px solid rgba(57, 152, 208, 0.31);
+  transform: rotate(-28deg);
+}
+
+.plan-orbit-two {
+  border-color: rgba(35, 134, 193, 0.2);
+  transform: rotate(36deg);
+}
+
+.family-service-card {
+  box-shadow: 0 1.1vw 2.4vw rgba(37, 55, 70, 0.035);
+}
+
+.family-service-blue {
+  color: white;
+  background:
+    radial-gradient(circle at 75% 18%, rgba(117, 185, 227, 0.5), transparent 33%),
+    #2386C1;
+  box-shadow: 0 1.3vw 2.7vw rgba(35, 134, 193, 0.16);
+}
+
+.family-card-icon {
+  color: #2386C1;
+}
+
+.comfort-photo-wrap::before {
+  position: absolute;
+  content: "";
+  width: 18vw;
+  height: 18vw;
+  border-radius: 50%;
+  background: rgba(229, 242, 250, 0.66);
+  right: -2vw;
+  top: -4vh;
+}
+
+.comfort-photo {
+  box-shadow: 0 1.6vw 3.2vw rgba(37, 55, 70, 0.14);
+}
+
+.doctor-strip {
+  filter: drop-shadow(0 0.8vw 1.8vw rgba(37, 55, 70, 0.12));
+}
+
+.doctor-portrait {
+  background: #E5F2FA;
+}
+
+.site-list-mark {
+  box-shadow: inset 0 0 0 1px rgba(35, 134, 193, 0.1);
+}
+
+.contact-panel {
+  box-shadow: 0 1.8vw 3.8vw rgba(35, 134, 193, 0.16);
+  background: linear-gradient(145deg, #3998D0, #2386C1);
+}
