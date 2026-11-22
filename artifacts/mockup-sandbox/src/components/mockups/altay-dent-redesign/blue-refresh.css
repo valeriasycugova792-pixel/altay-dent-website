@@ -161,7 +161,7 @@ body { margin: 0; color: #253746; background: #FFFFFF; font-family: 'Manrope', s
 .card-kicker { display: block; color: var(--blue-deep); font-size: 12px; letter-spacing: 1.25px; font-weight: 800; }
 .family-feature .card-kicker { color: var(--mist); }
 .family-feature h3 { position: relative; z-index: 1; margin: 187px 0 10px; font: 500 28px/1.2 'Montserrat', sans-serif; letter-spacing: -.4px; }
-.family-feature p { position: relative; z-index: 1; color: rgba(255,255,255,.86); max-width: 330px; font-size: 16px; line-height: 1.65; }
+.family-feature p { position: relative; z-index: 1; color: rgba(255,255,255,.86); max-width: 330px; margin-bottom: 24px; font-size: 16px; line-height: 1.65; }
 .arrow-link { position: relative; z-index: 1; }
 .arrow-link svg, .team-link svg { transition: transform .2s; }
 .arrow-link:hover svg, .team-link:hover svg { transform: translateX(4px); }
@@ -249,8 +249,8 @@ body { margin: 0; color: #253746; background: #FFFFFF; font-family: 'Manrope', s
 .footer-col a { color: var(--mist); font: 500 14px/1.5 'Montserrat',sans-serif; transition: color .2s; display: inline-flex; gap: 8px; align-items: flex-start; }
 .footer-address { max-width: 230px; line-height: 1.6; }
 .footer-address svg { flex: 0 0 auto; color: var(--sky); }
-.footer-book { width: 100%; max-width: 240px; min-height: 56px; border: 1px solid rgba(229,242,250,.2); border-radius: 13px; background: var(--blue-deep); color: var(--paper); padding: 10px 14px; display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; font: 500 14px/1.4 'Montserrat',sans-serif; transition: background .2s, transform .2s; }
-.footer-book span { flex: 1; }
+.footer-book { width: 100%; max-width: 240px; min-height: 56px; border: 1px solid rgba(229,242,250,.2); border-radius: 13px; background: var(--blue-deep); color: var(--paper); padding: 10px 14px; display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; white-space: nowrap; font: 500 14px/1.4 'Montserrat',sans-serif; transition: background .2s, transform .2s; }
+.footer-book span { flex: 0 0 auto; white-space: nowrap; }
 .footer-book svg { flex: 0 0 auto; }
 .footer-book:hover { background: var(--blue); transform: translateY(-2px); }
 .footer-phones a svg { color: var(--sky); }
@@ -399,10 +399,12 @@ body { margin: 0; color: #253746; background: #FFFFFF; font-family: 'Manrope', s
   .team-card-copy .team-link { width: 100%; justify-content: space-between; gap: 5px; padding-inline: 9px; font-size: 12px; }
   .team-foot { margin-top: 20px; padding-top: 17px; font-size: 13px; }
   .smile-section { padding: 66px 0 70px; }
-  .smile-feature { min-height: 330px; margin-top: 27px; border-radius: 17px; }
-  .smile-feature-photo { min-height: 330px; }
-  .smile-feature-copy { padding: 26px; }
+  .smile-feature { min-height: 0; grid-template-columns: 1fr; grid-template-rows: auto auto; margin-top: 27px; border-radius: 17px; }
+  .smile-feature-photo { grid-column: 1; grid-row: 1; height: clamp(220px,55vw,300px); min-height: 0; object-position: center 34%; }
+  .smile-feature-copy { grid-column: 1; grid-row: 2; width: 100%; padding: 26px; }
   .smile-feature-copy p { font-size: 24px; }
+  .footer-book { padding-inline: 8px; gap: 6px; font-size: 12px; }
+  .footer-book svg { width: 16px; height: 16px; }
   .footer-main { grid-template-columns: 1fr 1fr; gap: 30px 18px; padding-top: 43px; padding-bottom: 34px; }
   .footer-brand { grid-column: 1/-1; }
   .footer-brand p { margin-top: 12px; }
@@ -425,10 +427,10 @@ body { margin: 0; color: #253746; background: #FFFFFF; font-family: 'Manrope', s
   .family-mini h3 { font-size: 21px; }
   .family-mini p { font-size: 13px; }
   .team-card-copy .team-link { padding-inline: 7px; font-size: 11px; }
-  .smile-feature { min-height: 0; grid-template-columns: 1fr; }
-  .smile-feature-photo { grid-column: 1; grid-row: 1; height: 235px; min-height: 235px; object-position: center 32%; }
-  .smile-feature-copy { grid-column: 1; grid-row: 2; padding: 22px; }
+  .smile-feature-photo { height: 235px; object-position: center 32%; }
+  .smile-feature-copy { padding: 22px; }
   .footer-book { max-width: 100%; }
+  .footer-main > .footer-address-col { grid-column: 1 / -1; }
   .footer-bottom { gap: 8px; font-size: 12px; }
   .footer-bottom > a + a { margin-left: 0; }
   .footer-bottom > a { font-size: 12px; }

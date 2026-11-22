@@ -238,7 +238,7 @@ function App() {
         <div className="section-wrap footer-main">
           <div className="footer-brand"><a href="#top" className="brand"><span className="brand-symbol"><span /></span><span className="brand-name">altay<span>dent</span><small>СТОМАТОЛОГИЯ ДЛЯ СЕМЬИ</small></span></a><p>Стоматология для&nbsp;всей семьи<br />в&nbsp;Астане</p></div>
           <div className="footer-col"><span className="footer-label">НАВИГАЦИЯ</span>{navItems.slice(0, 4).map(([href, label]) => <a href={href} key={href}>{label}</a>)}</div>
-          <div className="footer-col"><span className="footer-label">АДРЕС</span><a className="footer-address" href={mapHref} target="_blank" rel="noreferrer"><MapPin size={16} />{addressText}</a><button className="footer-book" onClick={openBooking}><span>Записаться<br />на&nbsp;приём</span><ArrowRight size={18} /></button></div>
+          <div className="footer-col footer-address-col"><span className="footer-label">АДРЕС</span><a className="footer-address" href={mapHref} target="_blank" rel="noreferrer"><MapPin size={16} />{addressText}</a><button className="footer-book" onClick={openBooking}><span>Записаться на&nbsp;приём</span><ArrowRight size={18} /></button></div>
           <div className="footer-col footer-phones"><span className="footer-label">ТЕЛЕФОНЫ</span>{phoneNumbers.map((phone) => <a key={phone} href={phoneHref(phone)}><Phone size={14} />{phone}</a>)}</div>
         </div>
         <div className="footer-bottom section-wrap"><span>Altay Dent · Астана</span><a href={mapHref} target="_blank" rel="noreferrer">Найти на&nbsp;карте <ArrowRight size={14} /></a><a href="#top">Наверх <ChevronDown className="up-chevron" size={15} /></a></div>
